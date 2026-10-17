@@ -71,7 +71,7 @@ func (a arrCommand) runE(cmd *cobra.Command, _ []string) error {
 
 // sharedArrCollectors returns the collectors common to the full *arr apps
 // (radarr, sonarr, lidarr): queue, root folder, disk space, status, health,
-// and — unless disabled — history.
+// scheduled tasks, commands and — unless disabled — history.
 func sharedArrCollectors(httpClient *client.Client, c *config.ArrConfig) []prometheus.Collector {
 	out := []prometheus.Collector{
 		collector.NewQueueCollector(httpClient, c),
@@ -79,6 +79,8 @@ func sharedArrCollectors(httpClient *client.Client, c *config.ArrConfig) []prome
 		collector.NewDiskSpaceCollector(httpClient, c),
 		collector.NewSystemStatusCollector(httpClient, c),
 		collector.NewSystemHealthCollector(httpClient, c),
+		collector.NewSystemTaskCollector(httpClient, c),
+		collector.NewCommandCollector(httpClient, c),
 	}
 	if !c.DisableHistoryMetrics {
 		out = append(out, collector.NewHistoryCollector(httpClient, c))
@@ -158,6 +160,8 @@ var prowlarrCmd = &cobra.Command{
 				collector.NewSystemStatusCollector(httpClient, c),
 				collector.NewSystemHealthCollector(httpClient, c,
 					collector.NewUnavailableIndexerEmitter(c.URL)),
+				collector.NewSystemTaskCollector(httpClient, c),
+				collector.NewCommandCollector(httpClient, c),
 			}
 			if !c.DisableHistoryMetrics {
 				out = append(out, collector.NewHistoryCollector(httpClient, c))

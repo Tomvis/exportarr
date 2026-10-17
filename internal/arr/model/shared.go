@@ -1,5 +1,7 @@
 package model
 
+import "time"
+
 // RootFolder - Stores struct of JSON response
 type RootFolder []struct {
 	Path      string `json:"path"`
@@ -76,4 +78,31 @@ type Qualities []struct {
 		Source     string `json:"source"`
 		Resolution int    `json:"resolution"`
 	}
+}
+
+// SystemTasks is the response from the shared system/task endpoint.
+type SystemTasks []SystemTask
+
+// SystemTask is one scheduled task. Interval is in minutes; LastDuration is a
+// .NET TimeSpan string ("[d.]hh:mm:ss[.fffffff]").
+type SystemTask struct {
+	Name          string    `json:"name"`
+	TaskName      string    `json:"taskName"`
+	Interval      int       `json:"interval"`
+	LastExecution time.Time `json:"lastExecution"`
+	LastStartTime time.Time `json:"lastStartTime"`
+	NextExecution time.Time `json:"nextExecution"`
+	LastDuration  string    `json:"lastDuration"`
+}
+
+// Commands is the response from the shared command endpoint: queued, running
+// and recently finished commands.
+type Commands []Command
+
+// Command is one command. Started is zero while it is still queued.
+type Command struct {
+	Name    string    `json:"name"`
+	Status  string    `json:"status"`
+	Queued  time.Time `json:"queued"`
+	Started time.Time `json:"started"`
 }
