@@ -34,7 +34,7 @@ func NewSystemTaskCollector(httpClient *client.Client, c *config.ArrConfig) prom
 		config:              c,
 		lastExecutionMetric: newDesc(c.App, "task_last_execution_timestamp_seconds", "Unix time the scheduled task last finished", labels, c.URL),
 		lastStartMetric:     newDesc(c.App, "task_last_start_timestamp_seconds", "Unix time the scheduled task last started", labels, c.URL),
-		nextExecutionMetric: newDesc(c.App, "task_next_execution_timestamp_seconds", "Unix time the scheduled task is next due", labels, c.URL),
+		nextExecutionMetric: newDesc(c.App, "task_next_execution_timestamp_seconds", "Unix time the scheduled task is next due (absent for disabled tasks)", labels, c.URL),
 		lastDurationMetric:  newDesc(c.App, "task_last_duration_seconds", "Duration of the scheduled task's last run", labels, c.URL),
 		intervalMetric:      newDesc(c.App, "task_interval_seconds", "Configured interval of the scheduled task (0 = disabled)", labels, c.URL),
 		errorMetric:         newDesc(c.App, "task_collector_error", "Error while collecting metrics", nil, c.URL),
@@ -64,8 +64,14 @@ func (collector *systemTaskCollector) Collect(ch chan<- prometheus.Metric) {
 		// rather than exporting year 1.
 		emitTimestamp(ch, collector.lastExecutionMetric, t.LastExecution, t.TaskName)
 		emitTimestamp(ch, collector.lastStartMetric, t.LastStartTime, t.TaskName)
-		emitTimestamp(ch, collector.nextExecutionMetric, t.NextExecution, t.TaskName)
-		if t.LastDuration != "" {
+		// The apps report a disabled task as due at its last run, which would
+		// look overdue forever.
+		if t.Interval > 0 {
+			emitTimestamp(ch, collector.nextExecutionMetric, t.NextExecution, t.TaskName)
+		}
+		// The apps compute the duration as last run minus last start, so it is
+		// meaningless until a start has been recorded.
+		if t.LastDuration != "" && !isUnsetTime(t.LastStartTime) {
 			d, err := parseTimeSpan(t.LastDuration)
 			if err != nil {
 				log.Warn("Unparseable task duration", "task", t.TaskName, "duration", t.LastDuration, "error", err)
@@ -76,9 +82,14 @@ func (collector *systemTaskCollector) Collect(ch chan<- prometheus.Metric) {
 	}
 }
 
-// emitTimestamp emits t as Unix seconds, skipping the zero/year-1 sentinel.
+// isUnsetTime reports whether t is the year-1 value the apps use for "never".
+func isUnsetTime(t time.Time) bool {
+	return t.Year() <= 1
+}
+
+// emitTimestamp emits t as Unix seconds, skipping unset times.
 func emitTimestamp(ch chan<- prometheus.Metric, desc *prometheus.Desc, t time.Time, labels ...string) {
-	if t.Year() <= 1 {
+	if isUnsetTime(t) {
 		return
 	}
 	ch <- prometheus.MustNewConstMetric(desc, prometheus.GaugeValue, float64(t.Unix())+float64(t.Nanosecond())/1e9, labels...)

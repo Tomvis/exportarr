@@ -1,9 +1,77 @@
 [
-  {"name": "AlbumSearch", "commandName": "Album Search", "priority": "normal", "status": "queued", "queued": "2026-10-17T08:00:00Z", "trigger": "manual", "id": 11},
-  {"name": "AlbumSearch", "commandName": "Album Search", "priority": "normal", "status": "queued", "queued": "2026-10-17T09:00:00Z", "trigger": "manual", "id": 12},
-  {"name": "AlbumSearch", "commandName": "Album Search", "priority": "normal", "status": "started", "queued": "2026-10-17T07:00:00Z", "started": "2026-10-17T07:30:00Z", "trigger": "manual", "id": 10},
-  {"name": "RefreshMonitoredDownloads", "commandName": "Refresh Monitored Downloads", "priority": "high", "status": "queued", "queued": "2026-10-17T08:15:00Z", "trigger": "scheduled", "id": 13},
-  {"name": "RefreshMonitoredDownloads", "commandName": "Refresh Monitored Downloads", "priority": "high", "status": "completed", "result": "successful", "queued": "2026-10-17T07:01:00Z", "started": "2026-10-17T07:01:00Z", "ended": "2026-10-17T07:01:01Z", "duration": "00:00:00.4138860", "trigger": "scheduled", "id": 9},
-  {"name": "RefreshMonitoredDownloads", "commandName": "Refresh Monitored Downloads", "priority": "high", "status": "completed", "result": "successful", "queued": "2026-10-17T07:00:00Z", "started": "2026-10-17T07:00:00Z", "ended": "2026-10-17T07:00:01Z", "duration": "00:00:00.4138860", "trigger": "scheduled", "id": 8},
-  {"name": "RssSync", "commandName": "Rss Sync", "priority": "low", "status": "failed", "result": "unsuccessful", "queued": "2026-10-17T06:00:00Z", "started": "2026-10-17T06:00:00Z", "ended": "2026-10-17T06:00:05Z", "trigger": "scheduled", "id": 7}
+  {
+    "name": "AlbumSearch",
+    "commandName": "Album Search",
+    "priority": "normal",
+    "status": "queued",
+    "queued": "2026-10-17T08:00:00Z",
+    "trigger": "manual",
+    "id": 11
+  },
+  {
+    "name": "AlbumSearch",
+    "commandName": "Album Search",
+    "priority": "normal",
+    "status": "queued",
+    "queued": "2026-10-17T09:00:00Z",
+    "trigger": "manual",
+    "id": 12
+  },
+  {
+    "name": "AlbumSearch",
+    "commandName": "Album Search",
+    "priority": "normal",
+    "status": "started",
+    "queued": "2026-10-17T07:00:00Z",
+    "started": "2026-10-17T07:30:00Z",
+    "trigger": "manual",
+    "id": 10
+  },
+  {
+    "name": "RefreshMonitoredDownloads",
+    "commandName": "Refresh Monitored Downloads",
+    "priority": "high",
+    "status": "queued",
+    "queued": "2026-10-17T08:15:00Z",
+    "trigger": "scheduled",
+    "id": 13
+  },
+  {
+    "name": "RefreshMonitoredDownloads",
+    "commandName": "Refresh Monitored Downloads",
+    "priority": "high",
+    "status": "completed",
+    "result": "successful",
+    "queued": "2026-10-17T07:01:00Z",
+    "started": "2026-10-17T07:01:00Z",
+    "ended": "2026-10-17T07:01:01Z",
+    "duration": "00:00:00.4138860",
+    "trigger": "scheduled",
+    "id": 9
+  },
+  {
+    "name": "RefreshMonitoredDownloads",
+    "commandName": "Refresh Monitored Downloads",
+    "priority": "high",
+    "status": "completed",
+    "result": "successful",
+    "queued": "2026-10-17T07:00:00Z",
+    "started": "2026-10-17T07:00:00Z",
+    "ended": "2026-10-17T07:00:01Z",
+    "duration": "00:00:00.4138860",
+    "trigger": "scheduled",
+    "id": 8
+  },
+  {
+    "name": "RssSync",
+    "commandName": "Rss Sync",
+    "priority": "low",
+    "status": "failed",
+    "result": "unsuccessful",
+    "queued": "2026-10-17T06:00:00Z",
+    "started": "2026-10-17T06:00:00Z",
+    "ended": "2026-10-17T06:00:05Z",
+    "trigger": "scheduled",
+    "id": 7
+  }
 ]

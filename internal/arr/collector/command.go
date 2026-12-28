@@ -46,7 +46,12 @@ func (collector *commandCollector) Collect(ch chan<- prometheus.Metric) {
 		emitError(log, ch, collector.errorMetric, "Error getting commands", "error", err)
 		return
 	}
-	counts := map[[2]string]int{}
+	// Always export a zero for queued and started, so an empty queue differs
+	// from a failed scrape (as the queue collector does, #389).
+	counts := map[[2]string]int{
+		{"", "queued"}:  0,
+		{"", "started"}: 0,
+	}
 	oldest := map[[2]string]time.Time{}
 	for _, c := range commands {
 		key := [2]string{c.Name, c.Status}
@@ -60,18 +65,11 @@ func (collector *commandCollector) Collect(ch chan<- prometheus.Metric) {
 		default:
 			continue
 		}
-		if since.Year() <= 1 {
+		if isUnsetTime(since) {
 			continue
 		}
 		if cur, ok := oldest[key]; !ok || since.Before(cur) {
 			oldest[key] = since
-		}
-	}
-	// Always export the queued/started totals' zero so "empty queue" differs
-	// from "scrape failed" (as the queue collector does, #389).
-	for _, status := range []string{"queued", "started"} {
-		if _, ok := counts[[2]string{"", status}]; !ok {
-			counts[[2]string{"", status}] = 0
 		}
 	}
 	for key, n := range counts {

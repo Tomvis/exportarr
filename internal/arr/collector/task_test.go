@@ -44,7 +44,7 @@ func runSharedCollectorTest(t *testing.T, endpoint, expectedFile string, build f
 			cl, err := client.NewClient(c)
 			assert.NoError(t, err)
 
-			b, err := os.ReadFile(fixtures.CommonFixturesPath + expectedFile)
+			b, err := os.ReadFile(fixtures.CommonFixturesPath + expectedFile) //nolint:gosec // test fixture path
 			assert.NoError(t, err)
 			expected := strings.ReplaceAll(string(b), "SOMEURL", ts.URL)
 			expected = strings.ReplaceAll(expected, "APP", tt.app)
