@@ -1,0 +1,14 @@
+# HELP APP_command_oldest_timestamp_seconds Unix time the oldest queued command was queued, or the oldest started command started, by name and status
+# TYPE APP_command_oldest_timestamp_seconds gauge
+APP_command_oldest_timestamp_seconds{name="AlbumSearch",status="queued",url="SOMEURL"} 1792224000.0
+APP_command_oldest_timestamp_seconds{name="AlbumSearch",status="started",url="SOMEURL"} 1792222200.0
+APP_command_oldest_timestamp_seconds{name="RefreshMonitoredDownloads",status="queued",url="SOMEURL"} 1792224900.0
+# HELP APP_commands Number of commands in the command list by name and status (finished commands stay listed only briefly)
+# TYPE APP_commands gauge
+APP_commands{name="",status="queued",url="SOMEURL"} 0
+APP_commands{name="",status="started",url="SOMEURL"} 0
+APP_commands{name="AlbumSearch",status="queued",url="SOMEURL"} 2
+APP_commands{name="AlbumSearch",status="started",url="SOMEURL"} 1
+APP_commands{name="RefreshMonitoredDownloads",status="completed",url="SOMEURL"} 2
+APP_commands{name="RefreshMonitoredDownloads",status="queued",url="SOMEURL"} 1
+APP_commands{name="RssSync",status="failed",url="SOMEURL"} 1

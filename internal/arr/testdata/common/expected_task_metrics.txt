@@ -1,0 +1,33 @@
+# HELP APP_task_interval_seconds Configured interval of the scheduled task (0 = disabled)
+# TYPE APP_task_interval_seconds gauge
+APP_task_interval_seconds{task="Backup",url="SOMEURL"} 604800
+APP_task_interval_seconds{task="Housekeeping",url="SOMEURL"} 86400
+APP_task_interval_seconds{task="ImportListSync",url="SOMEURL"} 0
+APP_task_interval_seconds{task="RefreshArtist",url="SOMEURL"} 86400
+APP_task_interval_seconds{task="RefreshMonitoredDownloads",url="SOMEURL"} 60
+APP_task_interval_seconds{task="RssSync",url="SOMEURL"} 900
+# HELP APP_task_last_duration_seconds Duration of the scheduled task's last run
+# TYPE APP_task_last_duration_seconds gauge
+APP_task_last_duration_seconds{task="ImportListSync",url="SOMEURL"} 2
+APP_task_last_duration_seconds{task="RefreshArtist",url="SOMEURL"} 93600
+APP_task_last_duration_seconds{task="RefreshMonitoredDownloads",url="SOMEURL"} 0.413886
+APP_task_last_duration_seconds{task="RssSync",url="SOMEURL"} 150.5
+# HELP APP_task_last_execution_timestamp_seconds Unix time the scheduled task last finished
+# TYPE APP_task_last_execution_timestamp_seconds gauge
+APP_task_last_execution_timestamp_seconds{task="Housekeeping",url="SOMEURL"} 1792206000.0
+APP_task_last_execution_timestamp_seconds{task="ImportListSync",url="SOMEURL"} 1791601200.0
+APP_task_last_execution_timestamp_seconds{task="RefreshArtist",url="SOMEURL"} 1792119600.0
+APP_task_last_execution_timestamp_seconds{task="RefreshMonitoredDownloads",url="SOMEURL"} 1792251934.0
+APP_task_last_execution_timestamp_seconds{task="RssSync",url="SOMEURL"} 1792251600.5
+# HELP APP_task_last_start_timestamp_seconds Unix time the scheduled task last started
+# TYPE APP_task_last_start_timestamp_seconds gauge
+APP_task_last_start_timestamp_seconds{task="ImportListSync",url="SOMEURL"} 1791601198.0
+APP_task_last_start_timestamp_seconds{task="RefreshArtist",url="SOMEURL"} 1792026000.0
+APP_task_last_start_timestamp_seconds{task="RefreshMonitoredDownloads",url="SOMEURL"} 1792251934.0
+APP_task_last_start_timestamp_seconds{task="RssSync",url="SOMEURL"} 1792251450.0
+# HELP APP_task_next_execution_timestamp_seconds Unix time the scheduled task is next due (absent for disabled tasks)
+# TYPE APP_task_next_execution_timestamp_seconds gauge
+APP_task_next_execution_timestamp_seconds{task="Housekeeping",url="SOMEURL"} 1792292400.0
+APP_task_next_execution_timestamp_seconds{task="RefreshArtist",url="SOMEURL"} 1792206000.0
+APP_task_next_execution_timestamp_seconds{task="RefreshMonitoredDownloads",url="SOMEURL"} 1792251994.0
+APP_task_next_execution_timestamp_seconds{task="RssSync",url="SOMEURL"} 1792252500.5

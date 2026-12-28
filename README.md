@@ -147,6 +147,8 @@ v3 is a breaking release. Review each section before upgrading.
 No action needed, but worth knowing:
 
 - `<app>_diskspace_free_bytes` / `<app>_diskspace_total_bytes` (per disk, with totals — disk usage is finally computable).
+- `<app>_task_*` (sonarr, radarr, lidarr, prowlarr): last start, last run, next run, duration and interval of every scheduled task, so a stalled scheduler can be alerted on.
+- `<app>_commands` / `<app>_command_oldest_timestamp_seconds` (same apps): commands by name and status, and when the oldest queued or running one was queued or started.
 - `sabnzbd_speed_limit_bps` / `sabnzbd_speed_limit_percent`.
 - `bazarr_throttled_providers` and `bazarr_signalr_connected{app="sonarr"|"radarr"}`.
 - `bazarr_episode_subtitles_missing_total` stays exported even with `DISABLE_EPISODE_METRICS=true` (sourced from bazarr's cheap badges endpoint), and `bazarr_subtitles_missing_total` always includes the episode count instead of misleadingly reporting movies-only ([#407](https://github.com/onedr0p/exportarr/issues/407)).
